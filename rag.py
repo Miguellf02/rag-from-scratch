@@ -1,14 +1,16 @@
 """Minimal RAG from scratch: embed the docs, find the closest chunks, ask the LLM."""
+import os
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import requests
 
-OLLAMA_URL = "http://localhost:11434"  # Ollama runs on this computer and listens on this address
-EMBED_MODEL = "nomic-embed-text"  # the model that turns text into numbers
-CHAT_MODEL = "qwen3:4b-instruct"  # the model that writes the answer
-TOP_K = 3  # how many chunks we hand to the LLM for each question
+# Each setting can be overridden with an environment variable of the same name (see .env.example).
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")  # where Ollama listens
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "nomic-embed-text")  # the model that turns text into numbers
+CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3:4b-instruct")  # the model that writes the answer
+TOP_K = int(os.environ.get("TOP_K", "3"))  # how many chunks we hand to the LLM for each question
 
 
 class OllamaError(RuntimeError):
@@ -110,4 +112,4 @@ if __name__ == "__main__":
     try:
         main()
     except OllamaError as e:
-        raise SystemExit(f"Error: {e}")  # print just the message, no traceback
+        raise SystemExit(f"Error: {e}") from None  # print just the message, no traceback

@@ -47,7 +47,10 @@ svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781; --grid:
 def bar_path(x: float, y: float, w: float, h: float, r: float = 4) -> str:
     """Function that draws a bar with a rounded tip and a square end at the baseline (as an SVG path)."""
     r = min(r, w, h / 2)
-    return f"M{x:.1f},{y:.1f} h{w - r:.1f} a{r},{r} 0 0 1 {r},{r} v{h - 2 * r:.1f} a{r},{r} 0 0 1 {-r},{r} h{-(w - r):.1f} z"
+    return (
+        f"M{x:.1f},{y:.1f} h{w - r:.1f} a{r},{r} 0 0 1 {r},{r} "
+        f"v{h - 2 * r:.1f} a{r},{r} 0 0 1 {-r},{r} h{-(w - r):.1f} z"
+    )
 
 
 def chart(question: str, chunks: list[str], vectors: np.ndarray) -> tuple[str, list[tuple[str, float]]]:
@@ -85,7 +88,10 @@ def chart(question: str, chunks: list[str], vectors: np.ndarray) -> tuple[str, l
         cls = " picked" if row < rag.TOP_K else ""
         y = TOP + row * ROW_H
         mid = y + ROW_H / 2
-        parts.append(f'<text class="topic{cls}" x="{PLOT_X - 10}" y="{mid + 4:.1f}" text-anchor="end">{escape(topic_of(chunks[i]))}</text>')
+        parts.append(
+            f'<text class="topic{cls}" x="{PLOT_X - 10}" y="{mid + 4:.1f}" text-anchor="end">'
+            f"{escape(topic_of(chunks[i]))}</text>"
+        )
         parts.append(f'<path class="bar{cls}" d="{bar_path(PLOT_X, mid - BAR_H / 2, to_x(score) - PLOT_X, BAR_H)}"/>')
         parts.append(f'<text class="value{cls}" x="{to_x(score) + 6:.1f}" y="{mid + 4:.1f}">{score:.3f}</text>')
     parts.append("</svg>")

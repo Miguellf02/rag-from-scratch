@@ -1,4 +1,7 @@
-"""Five easy questions asked to the real RAG. Needs Ollama running: if it isn't, the tests fail with a clear message."""
+"""Five easy questions asked to the real RAG (end-to-end).
+
+Needs Ollama running: if it isn't, the tests fail with a clear message.
+"""
 from pathlib import Path
 
 import numpy as np
@@ -6,6 +9,8 @@ import pytest
 
 import rag
 from tests.cases import CASES, Case, topic_of
+
+pytestmark = pytest.mark.e2e  # needs real models: deselected by default, run with `uv run pytest -m e2e`
 
 
 @pytest.fixture(scope="module")
